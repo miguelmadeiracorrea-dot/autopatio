@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>AutoPátio — Documento de Modelagem e Design</title>
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<div class="pagina">
+
+<section class="capa">
+  <div class="topo"><img src="modelagem/logo.svg" width="40" height="40" alt="">Auto<b>Pátio</b></div>
+  <div class="titulo">
+    <p class="muted">Fase de Modelagem e Design</p>
+    <h1>Sistema de Gestão de Concessionária</h1>
+    <div class="faixa"></div>
+    <p>Estoque de veículos, cadastro de clientes e registro de vendas com controle de desconto, reserva e comissão.</p>
+  </div>
+  <table>
+    <tr><td class="muted">Disciplina</td><td>[preencher]</td></tr>
+    <tr><td class="muted">Professor(a)</td><td>[preencher]</td></tr>
+    <tr><td class="muted">Integrantes</td><td>[preencher nomes e RA]</td></tr>
+    <tr><td class="muted">Data</td><td>Dezembro de 2026</td></tr>
+  </table>
+</section>
+
+<h2>Sumário</h2>
+<ol class="indice">
+  <li>Ficha de requisitos e escopo
+    <ol><li>A dor</li><li>O usuário final</li><li>O MVP</li><li>Identidade visual</li><li>Requisitos funcionais</li><li>Requisitos não funcionais</li><li>Regras de negócio</li></ol></li>
+  <li>Modelagem comportamental (casos de uso)</li>
+  <li>Prototipagem de interface</li>
+  <li>Arquitetura de dados</li>
+</ol>
+
+<!-- ============================================================ 1 -->
+<h2>1. Ficha de Requisitos e Escopo</h2>
+
+<h3>1.1 A dor</h3>
+<p>Em concessionárias de pequeno e médio porte, o estoque costuma ser controlado em planilhas e em grupos de WhatsApp. Isso causa problemas que custam dinheiro todos os dias:</p>
+<ul>
+  <li><strong>Venda ou reserva em duplicidade:</strong> dois vendedores prometem o mesmo carro a clientes diferentes porque a planilha não estava atualizada.</li>
+  <li><strong>Descontos sem controle:</strong> cada vendedor dá o desconto que quer para fechar negócio, e a margem da loja some sem que o gerente perceba.</li>
+  <li><strong>Carro parado no pátio:</strong> ninguém sabe há quantos dias cada veículo está à venda. Carro parado deprecia e prende capital.</li>
+  <li><strong>Comissão calculada à mão:</strong> no fim do mês há divergência entre o que o vendedor acha que vendeu e o que a loja paga.</li>
+  <li><strong>Histórico perdido:</strong> dados de clientes ficam no celular de cada vendedor; quando ele sai da empresa, os contatos vão junto.</li>
+</ul>
+<div class="caixa">O <strong>AutoPátio</strong> centraliza estoque, clientes e vendas em um só lugar, mostra o status real de cada veículo e aplica automaticamente as regras de desconto, reserva e comissão.</div>
+
+<h3>1.2 O usuário final</h3>
+<table>
+  <tr><th style="width:22%">Usuário</th><th>Quem é e como usa o sistema</th></tr>
+  <tr><td><strong>Vendedor</strong></td><td>Atende os clientes no pátio, muitas vezes pelo celular. Consulta o estoque, cadastra clientes, reserva veículos e registra vendas com desconto de até 5%. Acompanha a própria comissão do mês.</td></tr>
+  <tr><td><strong>Gerente comercial</strong></td><td>Faz tudo o que o vendedor faz e, além disso, aprova descontos entre 5% e 10%, cancela vendas, exclui cadastros e acompanha os indicadores da loja (faturamento, ticket médio, veículos parados).</td></tr>
+</table>
+<p class="muted">O cliente da concessionária não opera o sistema: ele é cadastrado pelo vendedor.</p>
+
+<h3>1.3 O MVP — 3 funcionalidades essenciais</h3>
+<div class="mvp">
+  <div><span>1</span><strong>Estoque de veículos</strong>Cadastro, edição, busca e filtros. Cada veículo tem status <em>Disponível → Reservado → Vendido</em>. Reserva de 48 h para um cliente.</div>
+  <div><span>2</span><strong>Cadastro de clientes</strong>Nome, CPF validado e único, telefone com DDD, e-mail, cidade e interesse de compra. Busca por nome, CPF ou cidade.</div>
+  <div><span>3</span><strong>Registro de vendas</strong>Escolha do veículo, cliente e forma de pagamento. Limite de desconto por perfil, cálculo da comissão e baixa automática do estoque.</div>
+</div>
+<p>Complemento (não faz parte do MVP): painel inicial com indicadores do mês, reservas ativas e veículos parados há mais de 90 dias.</p>
+
+<h3>1.4 Identidade visual</h3>
+<p><strong>Nome:</strong> AutoPátio — junta “auto” (automóvel) com “pátio”, o lugar onde o estoque da concessionária fica exposto.</p>
+<p><strong>Conceito:</strong> “pátio de concessionária”: grafite do asfalto, laranja do cone de sinalização e fundo de papel quente. Em vez de fotos pesadas, cada veículo é mostrado com uma ilustração vetorial pintada na cor real dele.</p>
+<div class="paleta">
+  <div><i style="background:#15171C"></i><p><strong>Grafite</strong><br>#15171C · menu e textos</p></div>
+  <div><i style="background:#E4572E"></i><p><strong>Laranja cone</strong><br>#E4572E · ações principais</p></div>
+  <div><i style="background:#F3F1EC"></i><p><strong>Papel</strong><br>#F3F1EC · fundo</p></div>
+  <div><i style="background:#FFFFFF"></i><p><strong>Branco</strong><br>#FFFFFF · cartões</p></div>
+  <div><i style="background:#1F8A5B"></i><p><strong>Verde</strong><br>#1F8A5B · disponível / sucesso</p></div>
+  <div><i style="background:#E9A417"></i><p><strong>Âmbar</strong><br>#E9A417 · reservado / atenção</p></div>
+  <div><i style="background:#B3261E"></i><p><strong>Vermelho</strong><br>#B3261E · erro / perigo</p></div>
+  <div><i style="background:#6B6F78"></i><p><strong>Cinza</strong><br>#6B6F78 · textos de apoio</p></div>
+</div>
+<p><strong>Tipografia:</strong> <em>Space Grotesk</em> (títulos, preços e números — aspecto técnico, lembra painel de carro) e <em>Manrope</em> (textos e formulários — muito legível em telas pequenas). Ambas gratuitas no Google Fonts.</p>
+<p><strong>Referências visuais (sites e sistemas reais):</strong></p>
+<ul>
+  <li><strong>Webmotors</strong> (webmotors.com.br) — cartões de veículo com preço em destaque e ficha técnica resumida (ano, km, câmbio).</li>
+  <li><strong>Linear</strong> (linear.app) — menu lateral escuro, interface densa e limpa, painéis laterais para formulários.</li>
+  <li><strong>Stripe Dashboard</strong> (dashboard.stripe.com) — indicadores (KPIs) no topo e tabelas claras com status em “chips” coloridos.</li>
+</ul>
+
+<h3>1.5 Requisitos funcionais</h3>
+<table>
+  <tr><th style="width:9%">ID</th><th>Requisito</th><th style="width:17%">Perfil</th></tr>
+  <tr><td class="id">RF01</td><td>Autenticar o usuário por e-mail e senha, identificando o perfil (vendedor ou gerente).</td><td>Todos</td></tr>
+  <tr><td class="id">RF02</td><td>Exibir painel com veículos no pátio, valor do estoque, vendas e faturamento do mês, ticket médio e comissão.</td><td>Todos</td></tr>
+  <tr><td class="id">RF03</td><td>Cadastrar veículo (condição, marca, modelo, versão, anos, km, cor, combustível, câmbio, placa, chassi e preço).</td><td>Todos</td></tr>
+  <tr><td class="id">RF04</td><td>Editar dados de um veículo que ainda não foi vendido.</td><td>Todos</td></tr>
+  <tr><td class="id">RF05</td><td>Listar o estoque com busca por modelo, placa ou chassi e filtros por status e condição (novo/seminovo).</td><td>Todos</td></tr>
+  <tr><td class="id">RF06</td><td>Reservar um veículo disponível para um cliente por 48 horas.</td><td>Todos</td></tr>
+  <tr><td class="id">RF07</td><td>Liberar uma reserva antes do prazo.</td><td>Todos</td></tr>
+  <tr><td class="id">RF08</td><td>Excluir veículo não vendido.</td><td>Gerente</td></tr>
+  <tr><td class="id">RF09</td><td>Cadastrar e editar clientes.</td><td>Todos</td></tr>
+  <tr><td class="id">RF10</td><td>Buscar clientes por nome, CPF ou cidade e ver quantas compras cada um fez.</td><td>Todos</td></tr>
+  <tr><td class="id">RF11</td><td>Registrar venda mostrando, em tempo real, desconto, limite do perfil, valor financiado e comissão.</td><td>Todos</td></tr>
+  <tr><td class="id">RF12</td><td>Listar o histórico de vendas com busca por veículo, placa, cliente ou vendedor.</td><td>Todos</td></tr>
+  <tr><td class="id">RF13</td><td>Cancelar venda informando o motivo.</td><td>Gerente</td></tr>
+  <tr><td class="id">RF14</td><td>Alertar no painel as reservas ativas e os veículos parados há mais de 90 dias.</td><td>Todos</td></tr>
+</table>
+
+<h3>1.6 Requisitos não funcionais</h3>
+<table>
+  <tr><th style="width:9%">ID</th><th>Requisito</th></tr>
+  <tr><td class="id">RNF01</td><td>Interface web responsiva, utilizável de 360 px (celular) até telas de desktop.</td></tr>
+  <tr><td class="id">RNF02</td><td>Hospedagem na Vercel, com HTTPS e publicação automática a cada commit no GitHub.</td></tr>
+  <tr><td class="id">RNF03</td><td>Banco de dados PostgreSQL no Supabase, com Row Level Security; regras críticas (venda, cancelamento, reserva) executadas em funções transacionais no servidor.</td></tr>
+  <tr><td class="id">RNF04</td><td>Senhas gerenciadas pelo Supabase Auth; nenhuma senha ou chave secreta no código-fonte.</td></tr>
+  <tr><td class="id">RNF05</td><td>Primeira carga em menos de 2 segundos em conexão 4G: sem framework pesado e sem fotos (ilustrações em SVG).</td></tr>
+  <tr><td class="id">RNF06</td><td>Acessibilidade: contraste mínimo AA, todos os campos com rótulo, foco visível e uso completo pelo teclado (Esc fecha painéis).</td></tr>
+  <tr><td class="id">RNF07</td><td>Idioma português do Brasil, moeda em R$ e datas no formato dd/mm/aaaa.</td></tr>
+  <tr><td class="id">RNF08</td><td>Validação em duas camadas: no navegador (resposta imediata) e no banco (restrições <em>unique</em> e <em>check</em>).</td></tr>
+  <tr><td class="id">RNF09</td><td>Código-fonte versionado no GitHub com commits frequentes.</td></tr>
+  <tr><td class="id">RNF10</td><td>Usabilidade: registrar uma venda a partir do cartão do veículo em uma única tela.</td></tr>
+</table>
+
+<h3>1.7 Regras de negócio</h3>
+<table>
+  <tr><th style="width:9%">ID</th><th>Regra</th></tr>
+  <tr><td class="id">RN01</td><td>O chassi tem 17 caracteres (letras e números, sem I, O e Q) e não pode se repetir.</td></tr>
+  <tr><td class="id">RN02</td><td>A placa segue o padrão antigo (ABC1234) ou Mercosul (ABC1D23), não pode se repetir e é obrigatória para seminovos.</td></tr>
+  <tr><td class="id">RN03</td><td>Veículo novo (0 km) pode ter no máximo 100 km; seminovo precisa ter quilometragem maior que zero.</td></tr>
+  <tr><td class="id">RN04</td><td>O ano-modelo deve ser igual ao ano de fabricação ou o ano seguinte.</td></tr>
+  <tr><td class="id">RN05</td><td>O CPF do cliente deve ser válido (dígitos verificadores) e único no sistema.</td></tr>
+  <tr><td class="id">RN06</td><td>Só veículos disponíveis podem ser reservados. A reserva vale 48 horas e, depois disso, o veículo volta a ficar disponível automaticamente.</td></tr>
+  <tr><td class="id">RN07</td><td>Só é possível vender um veículo disponível ou reservado para o mesmo cliente da venda.</td></tr>
+  <tr><td class="id">RN08</td><td>Desconto máximo sobre o preço de tabela: 5% para vendedor e 10% para gerente. O valor final não pode ser maior que o preço de tabela.</td></tr>
+  <tr><td class="id">RN09</td><td>No financiamento, a entrada mínima é de 20% do valor (e menor que o total), em 12 a 60 parcelas.</td></tr>
+  <tr><td class="id">RN10</td><td>A comissão do vendedor é de 1% do valor final e fica gravada na venda.</td></tr>
+  <tr><td class="id">RN11</td><td>Ao registrar a venda, o veículo passa automaticamente para “Vendido” e sai do estoque.</td></tr>
+  <tr><td class="id">RN12</td><td>Somente o gerente cancela vendas, com motivo obrigatório. O veículo volta a “Disponível” e a venda fica no histórico como “Cancelada”.</td></tr>
+  <tr><td class="id">RN13</td><td>Somente o gerente exclui veículos e clientes. Veículo vendido não pode ser editado nem excluído; cliente com venda registrada não pode ser excluído.</td></tr>
+  <tr><td class="id">RN14</td><td>Veículo há 90 dias ou mais no pátio aparece como “parado” no painel e no estoque.</td></tr>
+</table>
+
+<!-- ============================================================ 2 -->
+<h2 class="quebra">2. Modelagem Comportamental — Diagrama de Casos de Uso</h2>
+<p>O diagrama foi feito no <strong>Draw.io</strong> (arquivo <code>modelagem/casos-de-uso.drawio</code>, que abre em app.diagrams.net).</p>
+<figure class="sem-borda"><img src="modelagem/casos-de-uso.svg" alt="Diagrama de casos de uso do AutoPátio"><figcaption>Figura 1 — Diagrama de casos de uso.</figcaption></figure>
+
+<h3>2.1 Atores</h3>
+<table>
+  <tr><th style="width:22%">Ator</th><th>Descrição</th></tr>
+  <tr><td><strong>Vendedor</strong></td><td>Ator principal. Opera estoque, clientes, reservas e vendas.</td></tr>
+  <tr><td><strong>Gerente</strong></td><td>Especialização do Vendedor (seta de herança): tem todos os casos de uso dele e mais os exclusivos de gestão.</td></tr>
+  <tr><td><strong>Tempo</strong></td><td>Ator secundário que representa a rotina automática que encerra reservas vencidas.</td></tr>
+</table>
+
+<h3>2.2 Casos de uso</h3>
+<table>
+  <tr><th style="width:9%">ID</th><th style="width:28%">Caso de uso</th><th>Descrição</th></tr>
+  <tr><td class="id">UC01</td><td>Fazer login</td><td>Usuário informa e-mail e senha; o sistema identifica o perfil. Pré-requisito de todos os outros casos de uso.</td></tr>
+  <tr><td class="id">UC02</td><td>Consultar painel</td><td>Ver indicadores do mês, gráfico de faturamento, reservas ativas, veículos parados e últimas vendas.</td></tr>
+  <tr><td class="id">UC03</td><td>Consultar estoque</td><td>Buscar e filtrar veículos por status e condição.</td></tr>
+  <tr><td class="id">UC04</td><td>Cadastrar / editar veículo</td><td>Inclui obrigatoriamente <strong>Validar chassi e placa únicos</strong> (RN01–RN04).</td></tr>
+  <tr><td class="id">UC05</td><td>Reservar veículo</td><td>Vincula o veículo a um cliente por 48 h. É estendido por <strong>UC11 Expirar reserva</strong>.</td></tr>
+  <tr><td class="id">UC06</td><td>Liberar reserva</td><td>Devolve o veículo reservado ao status Disponível.</td></tr>
+  <tr><td class="id">UC07</td><td>Cadastrar / editar cliente</td><td>Inclui obrigatoriamente <strong>Validar CPF único</strong> (RN05).</td></tr>
+  <tr><td class="id">UC08</td><td>Registrar venda</td><td>Inclui <strong>Calcular desconto e comissão</strong> e <strong>Baixar veículo do estoque</strong>. Estendido por <strong>Informar entrada e parcelas</strong> (só no financiamento) e <strong>Aprovar desconto de 5% a 10%</strong> (só gerente).</td></tr>
+  <tr><td class="id">UC09</td><td>Excluir veículo / cliente</td><td>Exclusivo do gerente (RN13).</td></tr>
+  <tr><td class="id">UC10</td><td>Cancelar venda</td><td>Exclusivo do gerente; inclui <strong>Registrar motivo</strong> (RN12).</td></tr>
+  <tr><td class="id">UC11</td><td>Expirar reserva (48 h)</td><td>Executado pelo ator Tempo; devolve ao estoque reservas vencidas (RN06).</td></tr>
+</table>
+
+<h3>2.3 Relacionamentos &lt;&lt;include&gt;&gt; e &lt;&lt;extend&gt;&gt;</h3>
+<ul>
+  <li><strong>&lt;&lt;include&gt;&gt; (obrigatório):</strong> toda venda <em>sempre</em> calcula desconto/comissão e baixa o estoque; todo cadastro de veículo valida chassi e placa; todo cadastro de cliente valida o CPF; todo cancelamento registra o motivo.</li>
+  <li><strong>&lt;&lt;extend&gt;&gt; (opcional/condicional):</strong> “Informar entrada e parcelas” só acontece quando a forma de pagamento é financiamento; “Aprovar desconto de 5% a 10%” só acontece quando o gerente concede desconto acima de 5%; “Expirar reserva” só acontece quando as 48 h passam sem venda.</li>
+</ul>
+
+<h3>2.4 Descrição detalhada — UC08 Registrar venda</h3>
+<table>
+  <tr><td style="width:24%"><strong>Atores</strong></td><td>Vendedor (principal), Gerente</td></tr>
+  <tr><td><strong>Pré-condições</strong></td><td>Usuário logado; existe ao menos um veículo não vendido e um cliente cadastrado.</td></tr>
+  <tr><td><strong>Fluxo principal</strong></td><td>
+    1. O vendedor clica em “Vender” no cartão do veículo (ou em “Registrar venda”).<br>
+    2. O sistema abre o formulário com o veículo e o preço de tabela preenchidos.<br>
+    3. O vendedor escolhe o cliente, informa o valor final e a forma de pagamento.<br>
+    4. O sistema mostra em tempo real o desconto (R$ e %), o limite do perfil e a comissão.<br>
+    5. O vendedor confirma. O sistema valida as regras RN07–RN10, grava a venda e marca o veículo como Vendido (RN11).<br>
+    6. O sistema exibe a confirmação e atualiza estoque, painel e histórico.</td></tr>
+  <tr><td><strong>Fluxos alternativos</strong></td><td>
+    A1 — Financiamento: o sistema exige entrada (mín. 20%) e parcelas (12 a 60).<br>
+    A2 — Veículo reservado: o cliente da reserva é selecionado automaticamente.</td></tr>
+  <tr><td><strong>Exceções</strong></td><td>
+    E1 — Desconto acima do limite do perfil: o sistema bloqueia e informa “precisa do gerente”.<br>
+    E2 — Veículo reservado para outro cliente ou já vendido: venda bloqueada.<br>
+    E3 — Campos vazios ou inválidos: os campos ficam destacados em vermelho com a mensagem do erro.</td></tr>
+  <tr><td><strong>Pós-condições</strong></td><td>Venda registrada com comissão; veículo fora do estoque.</td></tr>
+</table>
+
+<!-- ============================================================ 3 -->
+<h2 class="quebra">3. Prototipagem de Interface</h2>
+<p>Protótipos de alta fidelidade na versão Desktop e Mobile. As imagens estão em <code>modelagem/prototipos/</code> em PNG e podem ser importadas no Figma ou no Canva para montar o protótipo navegável (ligando os botões de cada tela).</p>
+
+<h3>Tela 1 (MVP 1) — Estoque de veículos</h3>
+<figure><img src="modelagem/prototipos/03-estoque.png" alt="Tela de estoque"><figcaption>Figura 2 — Estoque: busca, filtros por status (com contagem) e cartões com ilustração na cor do veículo, ficha técnica, preço, dias no pátio e ações (Vender, Reservar/Liberar, Editar, Excluir).</figcaption></figure>
+<figure><img src="modelagem/prototipos/04-cadastro-veiculo.png" alt="Cadastro de veículo"><figcaption>Figura 3 — Cadastro de veículo em painel lateral, sem sair da lista.</figcaption></figure>
+
+<h3>Tela 2 (MVP 2) — Cadastro de clientes</h3>
+<figure><img src="modelagem/prototipos/05-clientes.png" alt="Lista de clientes"><figcaption>Figura 4 — Lista de clientes com busca por nome, CPF ou cidade e número de compras.</figcaption></figure>
+<figure><img src="modelagem/prototipos/06-cadastro-cliente.png" alt="Cadastro de cliente"><figcaption>Figura 5 — Formulário de cliente com máscara de CPF e telefone.</figcaption></figure>
+
+<h3>Tela 3 (MVP 3) — Registro de vendas</h3>
+<figure><img src="modelagem/prototipos/07-registrar-venda.png" alt="Registrar venda"><figcaption>Figura 6 — Registrar venda: resumo ao vivo com preço de tabela, desconto, medidor do limite do perfil e comissão.</figcaption></figure>
+<figure><img src="modelagem/prototipos/08-vendas.png" alt="Histórico de vendas"><figcaption>Figura 7 — Histórico de vendas com forma de pagamento, desconto, comissão e status.</figcaption></figure>
+
+<h3>Telas de apoio</h3>
+<figure><img src="modelagem/prototipos/01-login.png" alt="Login"><figcaption>Figura 8 — Login.</figcaption></figure>
+<figure><img src="modelagem/prototipos/02-painel.png" alt="Painel"><figcaption>Figura 9 — Painel inicial com indicadores do mês.</figcaption></figure>
+<div class="lado">
+  <figure><img src="modelagem/prototipos/09-mobile-estoque.png" alt="Estoque no celular"><figcaption>Figura 10 — Estoque no celular (menu inferior).</figcaption></figure>
+  <figure><img src="modelagem/prototipos/10-mobile-venda.png" alt="Venda no celular"><figcaption>Figura 11 — Registrar venda no celular.</figcaption></figure>
+</div>
+
+<!-- ============================================================ 4 -->
+<h2 class="quebra">4. Arquitetura de Dados</h2>
+<h3>4.1 Arquitetura do sistema</h3>
+<table>
+  <tr><th style="width:24%">Camada</th><th>Tecnologia e responsabilidade</th></tr>
+  <tr><td><strong>Interface</strong></td><td>HTML, CSS e JavaScript (ES Modules), sem etapa de build. Hospedada na <strong>Vercel</strong> com deploy automático a partir do GitHub.</td></tr>
+  <tr><td><strong>Autenticação</strong></td><td><strong>Supabase Auth</strong> (e-mail e senha). Cada usuário tem um registro em <code>perfis</code> com o papel vendedor ou gerente.</td></tr>
+  <tr><td><strong>Banco de dados</strong></td><td><strong>PostgreSQL no Supabase</strong>, com Row Level Security (RLS) e restrições <em>unique</em>/<em>check</em>.</td></tr>
+  <tr><td><strong>Regras no servidor</strong></td><td>Funções SQL <code>registrar_venda</code>, <code>cancelar_venda</code>, <code>reservar_veiculo</code> e <code>expirar_reservas</code>: rodam numa transação e travam o veículo (<em>select … for update</em>), impedindo que dois vendedores vendam o mesmo carro ao mesmo tempo.</td></tr>
+</table>
+
+<h3>4.2 Modelo de dados (DER)</h3>
+<figure class="sem-borda"><img src="modelagem/modelo-de-dados.svg" alt="Modelo entidade-relacionamento"><figcaption>Figura 12 — Modelo entidade-relacionamento (também em <code>modelagem/modelo-de-dados.drawio</code>).</figcaption></figure>
+
+<h3>4.3 Relacionamentos</h3>
+<ul>
+  <li><strong>Veículo 1 : N Vendas</strong> — um veículo pode ter várias vendas no histórico (por exemplo, uma cancelada e outra concluída), mas um índice único garante <strong>só uma venda concluída</strong> por veículo.</li>
+  <li><strong>Cliente 1 : N Vendas</strong> — um cliente pode comprar vários veículos.</li>
+  <li><strong>Perfil (vendedor) 1 : N Vendas</strong> — cada venda registra quem vendeu, para o cálculo da comissão.</li>
+  <li><strong>Cliente 0..1 : N Veículos reservados</strong> — um veículo pode estar reservado para no máximo um cliente.</li>
+</ul>
+<p class="muted">O script completo do banco está em <code>sistema/supabase/schema.sql</code>.</p>
+
+</div>
+</body>
+</html>

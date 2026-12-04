@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>AutoPátio — Documentação de Prompts (Vibe Coding)</title>
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<div class="pagina">
+
+<section class="capa">
+  <div class="topo"><img src="modelagem/logo.svg" width="40" height="40" alt="">Auto<b>Pátio</b></div>
+  <div class="titulo">
+    <p class="muted">Projeto Web com Vibe Coding — Etapa 2</p>
+    <h1>Documentação de Prompts</h1>
+    <div class="faixa"></div>
+    <p>Prompt inicial, auditoria, prompts de correção com prints de antes e depois, otimização e publicação.</p>
+  </div>
+  <table>
+    <tr><td class="muted">Sistema</td><td>AutoPátio — Gestão de Concessionária</td></tr>
+    <tr><td class="muted">Repositório</td><td>[link do GitHub]</td></tr>
+    <tr><td class="muted">Sistema no ar</td><td>[link da Vercel]</td></tr>
+    <tr><td class="muted">Integrantes</td><td>[preencher nomes e RA]</td></tr>
+    <tr><td class="muted">Data</td><td>Dezembro de 2026</td></tr>
+  </table>
+</section>
+
+<h2>1. Ficha do projeto (resumo da Etapa 1)</h2>
+<table>
+  <tr><td style="width:22%"><strong>A dor</strong></td><td>Concessionárias controlam estoque em planilha e WhatsApp: carro vendido ou reservado em duplicidade, descontos sem controle, carros parados no pátio sem ninguém perceber e comissão calculada à mão.</td></tr>
+  <tr><td><strong>Usuário final</strong></td><td>Vendedor (dia a dia, muitas vezes pelo celular) e gerente comercial.</td></tr>
+  <tr><td><strong>MVP</strong></td><td>1) Estoque de veículos com status e reserva · 2) Cadastro de clientes · 3) Registro de vendas com limite de desconto e comissão.</td></tr>
+  <tr><td><strong>Identidade</strong></td><td>Nome AutoPátio · grafite #15171C, laranja #E4572E, papel #F3F1EC · Space Grotesk + Manrope · referências: Webmotors, Linear e Stripe Dashboard.</td></tr>
+  <tr><td><strong>Arquitetura</strong></td><td>HTML/CSS/JS sem build · Supabase (PostgreSQL + Auth) · Vercel · GitHub.</td></tr>
+</table>
+
+<h2>2. Prompt inicial completo</h2>
+<p>Prompt usado para gerar a primeira versão. Ele reúne o problema, o usuário, as 3 funcionalidades, as regras de negócio, a identidade visual e as referências, como pede o roteiro do trabalho.</p>
+<div class="prompt">Você é um desenvolvedor front-end sênior e vai criar o sistema web "AutoPátio — Gestão de Concessionária".
+
+## Problema
+Concessionárias pequenas controlam o estoque em planilhas e grupos de WhatsApp. Isso gera: carro vendido ou reservado para dois clientes, descontos sem controle, carros parados no pátio por meses sem ninguém perceber e comissão calculada à mão.
+
+## Usuários
+- Vendedor: usa no dia a dia, muitas vezes pelo celular no pátio.
+- Gerente: faz tudo o que o vendedor faz e também aprova desconto maior, cancela vendas e exclui cadastros.
+
+## MVP (exatamente 3 funcionalidades)
+1. Estoque de veículos: cadastrar, editar, buscar (modelo, placa, chassi) e filtrar (status e novo/seminovo). Status: Disponível, Reservado, Vendido. Reserva de 48 h para um cliente, com botão para liberar.
+2. Cadastro de clientes: nome completo, CPF, telefone com DDD, e-mail, cidade e interesse. Busca por nome, CPF ou cidade.
+3. Registro de vendas: escolher veículo, cliente, valor final e forma de pagamento (à vista, financiamento, consórcio). Mostrar em tempo real o desconto, o limite do perfil e a comissão.
+Extra: um painel inicial com veículos no pátio, vendas e faturamento do mês, ticket médio, comissão, gráfico dos últimos 6 meses, reservas ativas e veículos parados há mais de 90 dias.
+
+## Regras de negócio (obrigatórias)
+- Chassi: 17 caracteres sem I, O e Q, único. Placa: ABC1234 ou ABC1D23, única, obrigatória para seminovo.
+- Veículo 0 km: no máximo 100 km. Seminovo: km maior que zero. Ano-modelo = ano de fabricação ou o seguinte.
+- CPF válido (dígitos verificadores) e único.
+- Só veículo disponível pode ser reservado. Reserva vale 48 h e expira sozinha.
+- Só vende veículo disponível ou reservado para o mesmo cliente.
+- Desconto máximo: vendedor 5%, gerente 10%. Valor final não pode passar do preço de tabela.
+- Financiamento: entrada mínima de 20% e menor que o total; 12 a 60 parcelas.
+- Comissão = 1% do valor final. Ao vender, o veículo vira "Vendido" automaticamente.
+- Só o gerente cancela venda (motivo obrigatório; o veículo volta a Disponível) e exclui veículos/clientes. Veículo vendido não pode ser editado nem excluído; cliente com venda não pode ser excluído.
+
+## Tecnologia
+- HTML, CSS e JavaScript puro com ES Modules, sem build (para publicar direto na Vercel).
+- Separe em arquivos: app.js (telas), rules.js (regras e validações), db.js (dados), seed.js (dados de exemplo), config.js (chaves do Supabase).
+- Banco: Supabase (PostgreSQL + Auth). Gere o schema.sql com tabelas perfis, clientes, veiculos, vendas, restrições unique/check, RLS e funções SQL transacionais para registrar venda, cancelar venda e reservar.
+- Se o config.js estiver vazio, rode em "modo demonstração" salvando no localStorage, com login de gerente e vendedor de exemplo e dados realistas de carros brasileiros.
+
+## Identidade visual (não quero cara de site genérico de IA)
+- Conceito: pátio de concessionária. Paleta: grafite #15171C (menu lateral e textos), laranja #E4572E (ações principais), fundo papel #F3F1EC, cartões brancos, verde #1F8A5B (disponível), âmbar #E9A417 (reservado), vermelho #B3261E (erros).
+- Fontes: Space Grotesk para títulos e preços; Manrope para textos (Google Fonts).
+- Referências: cartões de veículo da Webmotors (preço em destaque e ficha resumida), menu lateral escuro e painéis laterais do Linear, KPIs e tabelas com chips de status do Stripe Dashboard.
+- Nada de fotos: cada carro aparece como uma ilustração SVG lateral pintada na cor cadastrada.
+- Formulários abrem em painel lateral (drawer). Erros aparecem embaixo de cada campo, em vermelho.
+- Responsivo: no celular o menu vira barra inferior e as tabelas viram cartões.
+- Acessibilidade: rótulo em todos os campos, foco visível, Esc fecha o painel, contraste AA.
+- Todo o texto em português do Brasil, moeda R$ e datas dd/mm/aaaa.</div>
+
+<h2>3. Primeira versão e testes manuais</h2>
+<p>Com a primeira versão gerada, testamos cada funcionalidade no navegador, entrando como gerente e como vendedor. Os testes de validação abaixo passaram na primeira versão:</p>
+<table>
+  <tr><th>Teste</th><th>Resultado esperado</th><th style="width:14%">Resultado</th></tr>
+  <tr><td>Cadastrar veículo com todos os campos vazios</td><td>Erro em marca, modelo, km, preço, placa e chassi</td><td class="ok">Passou</td></tr>
+  <tr><td>Cadastrar veículo com chassi e placa já existentes, preço negativo e ano-modelo 2 anos à frente</td><td>Erros de duplicidade, preço e ano-modelo</td><td class="ok">Passou</td></tr>
+  <tr><td>Cadastrar placa digitada como “abc-1234”</td><td>Salva normalizada como ABC1234</td><td class="ok">Passou</td></tr>
+  <tr><td>Cliente com nome de uma palavra, CPF 111.111.111-11, telefone curto e e-mail “x@”</td><td>4 erros, um em cada campo</td><td class="ok">Passou</td></tr>
+  <tr><td>Cliente com CPF já cadastrado</td><td>“Este CPF já está cadastrado.”</td><td class="ok">Passou</td></tr>
+  <tr><td>Venda com 25% de desconto pelo gerente, entrada de R$ 1.000 e 80 parcelas</td><td>Bloqueio do desconto, entrada mínima e parcelas</td><td class="ok">Passou</td></tr>
+  <tr><td>Vendedor com 7% de desconto em carro reservado para outro cliente</td><td>“precisa do gerente” e “reservado para outro cliente”</td><td class="ok">Passou</td></tr>
+  <tr><td>Venda válida (5%, financiamento 48x)</td><td>Venda gravada, comissão de 1%, veículo “Vendido”</td><td class="ok">Passou</td></tr>
+  <tr><td>Cancelar venda sem motivo / com motivo</td><td>Bloqueia sem motivo; com motivo, veículo volta a Disponível</td><td class="ok">Passou</td></tr>
+  <tr><td>Vendedor logado: botões de excluir e cancelar venda</td><td>Não aparecem</td><td class="ok">Passou</td></tr>
+</table>
+<p>As falhas encontradas foram de <strong>formatação, layout e uso no celular</strong>. Elas estão na próxima seção.</p>
+
+<h2 class="quebra">4. Auditoria e prompts de correção</h2>
+
+<div class="correcao">
+<h3>Correção 1 — Cartões do estoque com espaçamento quebrado <span class="tag">layout</span></h3>
+<p><strong>O que a IA errou:</strong> nos cartões de veículo, o conteúdo era esticado para ocupar a altura toda, deixando buracos entre título, versão e ficha técnica. No aviso de reserva, o texto “Reservado para … até …” se dividia em três colunas.</p>
+<p><strong>Como percebemos:</strong> ao abrir o Estoque, o cartão do Fiat Mobi (sem reserva) ficou com espaços enormes por estar ao lado de um cartão mais alto, e o aviso de reserva do Fiat Strada ficou picotado.</p>
+<div class="prompt">Na tela de Estoque, os cartões de veículo estão com o conteúdo esticado verticalmente quando ficam ao lado de um cartão mais alto (o .carro-info é grid com flex:1 e distribui o espaço entre as linhas). Faça o conteúdo ficar alinhado no topo e os botões continuarem no rodapé do cartão. Além disso, o aviso "Reservado para NOME até DATA" está quebrando em 3 colunas porque o parágrafo é flex e cada pedaço de texto virou um item; deixe o ícone à esquerda e o texto corrido em um bloco só.</div>
+<div class="lado">
+  <figure><img src="documentacao/prints/c1-antes-cards.jpg" alt=""><figcaption>Antes</figcaption></figure>
+  <figure><img src="documentacao/prints/c1-depois-cards.png" alt=""><figcaption>Depois</figcaption></figure>
+</div>
+</div>
+
+<div class="correcao">
+<h3>Correção 2 — Valores em reais com uma casa decimal <span class="tag">formatação</span></h3>
+<p><strong>O que a IA errou:</strong> o card “Comissões da equipe” mostrava <strong>R$ 1.499,9</strong> em vez de R$ 1.499,90. A função de moeda usava de 0 a 2 casas decimais, então cortava o zero final.</p>
+<p><strong>Como percebemos:</strong> no primeiro acesso ao Painel como gerente.</p>
+<div class="prompt">No Painel, a comissão aparece como "R$ 1.499,9". Valor em reais nunca pode ter só uma casa decimal. Corrija a função brl(): se o valor for inteiro, mostre sem centavos (R$ 79.990); se tiver centavos, mostre sempre 2 casas (R$ 1.499,90). Arredonde para 2 casas antes de formatar e use essa função em todas as telas.</div>
+<div class="lado">
+  <figure><img src="documentacao/prints/c2-antes-comissao.jpg" alt=""><figcaption>Antes — “R$ 1.499,9”</figcaption></figure>
+  <figure><img src="documentacao/prints/c2-depois-comissao.png" alt=""><figcaption>Depois — “R$ 1.499,90”</figcaption></figure>
+</div>
+</div>
+
+<div class="correcao">
+<h3>Correção 3 — Percentual de desconto com ponto e valor diferente do resumo <span class="tag">regra / formatação</span></h3>
+<p><strong>O que a IA errou:</strong> ao tentar vender com desconto acima do permitido, a mensagem de erro dizia “Desconto de <strong>25.0%</strong>” (ponto decimal, padrão americano), enquanto o resumo da mesma tela mostrava “<strong>24,99%</strong>”. O usuário via dois números diferentes para a mesma coisa.</p>
+<p><strong>Como percebemos:</strong> no teste de validação da venda com R$ 60.000 em um carro de R$ 79.990.</p>
+<div class="prompt">No formulário de venda, a mensagem de erro do desconto usa toFixed(1) e mostra "25.0%", mas o resumo ao lado mostra "24,99%". Use o mesmo valor (arredondado em 2 casas) e o formato brasileiro com vírgula nas duas partes, com toLocaleString('pt-BR'). A mensagem deve continuar dizendo o limite do perfil.</div>
+<div class="lado">
+  <figure><img src="documentacao/prints/c3-antes-desconto.jpg" alt=""><figcaption>Antes — “25.0%” × “24,99%”</figcaption></figure>
+  <figure><img src="documentacao/prints/c3-depois-desconto.jpg" alt=""><figcaption>Depois — “24,99%” nos dois lugares</figcaption></figure>
+</div>
+</div>
+
+<div class="correcao">
+<h3>Correção 4 — Tabelas desalinhadas no celular <span class="tag">mobile</span></h3>
+<p><strong>O que a IA errou:</strong> no celular, as tabelas viram cartões, mas quando a célula tinha duas informações (ex.: modelo + ano/placa, ou “Financ. 48x” + entrada), cada pedaço ia para um canto, com o nome do carro solto no meio.</p>
+<p><strong>Como percebemos:</strong> ao testar a tela de Vendas no modo celular (375 px).</p>
+<div class="prompt">No celular (até 860px), as linhas das tabelas viram cartões com rótulo à esquerda e valor à direita, mas células com <strong> e <small> estão se espalhando porque o td é flex com space-between. Troque por grid de 2 colunas: rótulo (data-rotulo) fixo na coluna 1 e todo o conteúdo empilhado e alinhado à direita na coluna 2.</div>
+<div class="lado">
+  <figure><img src="documentacao/prints/c4-antes-mobile-tabela.jpg" alt=""><figcaption>Antes</figcaption></figure>
+  <figure><img src="documentacao/prints/c4-depois-mobile-tabela.png" alt=""><figcaption>Depois</figcaption></figure>
+</div>
+</div>
+
+<div class="correcao">
+<h3>Correção 5 — Gráfico cortado no celular <span class="tag">mobile</span></h3>
+<p><strong>O que a IA errou:</strong> no Painel pelo celular, o gráfico de faturamento mostrava só 5 dos 6 meses: o mês atual (o mais importante, em laranja) ficava fora da tela, porque os rótulos “R$ 167 mil” não cabiam e empurravam as barras.</p>
+<p><strong>Como percebemos:</strong> rolando o Painel no modo celular, a barra de dezembro não aparecia.</p>
+<div class="prompt">No gráfico "Faturamento — últimos 6 meses", no celular a última barra (mês atual) some porque os rótulos com "R$ 167 mil" não cabem. Tire o "R$" dos rótulos e coloque no título do gráfico ("Faturamento (R$)"), permita que as colunas encolham (min-width: 0) e diminua a fonte dos valores no celular. As 6 barras precisam caber em 360px.</div>
+<div class="lado">
+  <figure><img src="documentacao/prints/c5-antes-mobile-grafico.jpg" alt=""><figcaption>Antes — dezembro cortado</figcaption></figure>
+  <figure><img src="documentacao/prints/c5-depois-mobile-grafico.png" alt=""><figcaption>Depois — 6 meses visíveis</figcaption></figure>
+</div>
+</div>
+
+<div class="correcao">
+<h3>Correção 6 — Tabela de vendas espremida em telas médias <span class="tag">layout</span></h3>
+<p><strong>O que a IA errou:</strong> em telas de notebook pequeno/tablet deitado (~800 px), a tabela de vendas espremia as 10 colunas: nomes quebravam em três linhas e as colunas da direita sumiam.</p>
+<p><strong>Como percebemos:</strong> abrindo Vendas com a janela do navegador pela metade.</p>
+<div class="prompt">A tabela de Vendas fica espremida em telas entre 860px e 1100px: os nomes quebram em 3 linhas e as últimas colunas somem. Defina uma largura mínima para a tabela (900px) e deixe o contêiner com rolagem horizontal. No celular (abaixo de 860px) continua o layout em cartões, sem largura mínima.</div>
+<p><strong>Segunda tentativa:</strong> ao conferir, a largura mínima de 900 px não bastou — os nomes continuavam quebrando em 3 linhas. Novo prompt:</p>
+<div class="prompt">A largura mínima não resolveu: com 10 colunas, 900px ainda espreme os nomes. Remova o min-width e use white-space: nowrap nas células da tabela no desktop, mantendo a rolagem horizontal do contêiner. Só a coluna "Interesse" (clientes) pode quebrar linha. No celular, volte a permitir quebra de linha nos cartões.</div>
+<div class="lado">
+  <figure><img src="documentacao/prints/c6-antes-tabela-vendas.jpg" alt=""><figcaption>Antes</figcaption></figure>
+  <figure><img src="documentacao/prints/c6-depois-tabela-vendas.png" alt=""><figcaption>Depois</figcaption></figure>
+</div>
+</div>
+
+<div class="correcao">
+<h3>Correção 7 — Mensagens de confirmação sobrepostas <span class="tag">usabilidade</span></h3>
+<p><strong>O que a IA errou:</strong> ao salvar duas coisas em sequência (ex.: cadastrar veículo e logo depois um cliente), a nova mensagem de confirmação aparecia por cima da anterior, que ainda não tinha sumido.</p>
+<p><strong>Como percebemos:</strong> durante o teste de cadastros em sequência, a mensagem “Veículo cadastrado” ainda aparecia depois de cadastrar o cliente.</p>
+<div class="prompt">As mensagens de confirmação (toast) estão se acumulando uma em cima da outra quando salvo duas coisas em menos de 3 segundos. Antes de mostrar um toast novo, remova o que estiver na tela.</div>
+</div>
+
+<h2 class="quebra">5. Otimização</h2>
+<p>Prompt de revisão usado depois das correções:</p>
+<div class="prompt">Revise o projeto inteiro pensando em: (1) velocidade de carregamento, (2) imagens leves, (3) uso no celular e (4) código sem repetição. Liste o que encontrou antes de alterar e explique cada mudança.</div>
+<table>
+  <tr><th style="width:24%">Item</th><th>Situação conferida</th></tr>
+  <tr><td><strong>Carregamento</strong></td><td>Sem framework e sem build: o sistema todo tem cerca de 100 KB de código. As fontes usam <em>preconnect</em> e <em>display=swap</em> (o texto aparece antes de a fonte terminar de carregar).</td></tr>
+  <tr><td><strong>Imagens</strong></td><td>Nenhuma foto. Carros, logo e ícones são SVG desenhados no código (poucos bytes cada). O favicon é SVG embutido no HTML.</td></tr>
+  <tr><td><strong>Celular</strong></td><td>Menu vira barra inferior, tabelas viram cartões, formulários ocupam a tela toda, campos de CPF/telefone abrem o teclado numérico (<em>inputmode</em>). Testado em 375 px.</td></tr>
+  <tr><td><strong>Código sem repetição</strong></td><td>As regras ficam só em <code>rules.js</code> e são usadas pela tela e pela camada de dados. Um único componente de painel lateral (<code>abrirDrawer</code>) serve a todos os formulários; uma única função <code>campo()</code> gera todos os campos.</td></tr>
+  <tr><td><strong>Segurança</strong></td><td>Todo texto digitado é “escapado” antes de ir para a tela (evita injeção de HTML). No Supabase, as regras críticas rodam no banco e o RLS impede ações fora do perfil.</td></tr>
+  <tr><td><strong>Acessibilidade</strong></td><td>Rótulos em todos os campos, foco visível, Esc fecha o painel, mensagens de erro anunciadas (<em>role="alert"</em>) e animações desligadas para quem prefere menos movimento.</td></tr>
+</table>
+
+<h2>6. Versionamento e deploy</h2>
+<table>
+  <tr><th style="width:5%">#</th><th>Passo</th></tr>
+  <tr><td>1</td><td>Criar o repositório no GitHub e enviar a pasta do projeto (commits a cada funcionalidade e a cada correção — ex.: “feat: registro de vendas”, “fix: formatação de moeda com 2 casas”).</td></tr>
+  <tr><td>2</td><td>No Supabase: criar o projeto, rodar <code>sistema/supabase/schema.sql</code> no SQL Editor, criar os usuários em Authentication e promover o gerente (comando no README).</td></tr>
+  <tr><td>3</td><td>Preencher <code>sistema/js/config.js</code> com a Project URL e a chave <em>anon</em> do Supabase e fazer commit.</td></tr>
+  <tr><td>4</td><td>Na Vercel: importar o repositório, Root Directory = <code>sistema</code>, Framework = Other, Deploy.</td></tr>
+  <tr><td>5</td><td>Testar o link final em outro dispositivo (celular): login, cadastro de veículo, cliente e uma venda.</td></tr>
+</table>
+<div class="caixa cinza"><strong>Link do sistema no ar:</strong> [colar aqui o link da Vercel] &nbsp;·&nbsp; <strong>Repositório:</strong> [colar aqui o link do GitHub]</div>
+
+<h2>7. Roteiro da demonstração ao vivo (≈ 5 min)</h2>
+<ol>
+  <li>Login como <strong>vendedor</strong> → Painel: indicadores do mês e alerta de carros parados.</li>
+  <li>Estoque → filtrar “Disponíveis” → cadastrar um veículo com chassi repetido (mostrar o erro) e depois corrigir.</li>
+  <li>Clientes → cadastrar cliente com CPF inválido (erro) e depois válido.</li>
+  <li>Reservar um carro para esse cliente → mostrar o aviso de 48 h.</li>
+  <li>Vender o carro com 7% de desconto → sistema bloqueia (“precisa do gerente”).</li>
+  <li>Sair e entrar como <strong>gerente</strong> → vender com 7% em financiamento → carro some do estoque, comissão aparece.</li>
+  <li>Cancelar a venda com motivo → carro volta ao estoque.</li>
+  <li>Abrir o link no celular para mostrar a versão mobile.</li>
+</ol>
+
+</div>
+</body>
+</html>

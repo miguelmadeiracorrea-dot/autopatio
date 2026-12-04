@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5">
+<line x1="700" y1="406.5" x2="760" y2="195.5" stroke="#3A3D45" stroke-width="1.3"/>
+<text x="730.0" y="295.0" text-anchor="middle" fill="#6B6F78">vende</text>
+<text x="708" y="400.5" font-weight="700">N</text><text x="738" y="189.5" font-weight="700">1</text>
+<line x1="400" y1="406.5" x2="340" y2="363.0" stroke="#3A3D45" stroke-width="1.3"/>
+<text x="370.0" y="378.75" text-anchor="middle" fill="#6B6F78">compra</text>
+<text x="378" y="400.5" font-weight="700">N</text><text x="348" y="357.0" font-weight="700">1</text>
+<line x1="550.0" y1="230" x2="190.0" y2="141" stroke="#3A3D45" stroke-width="1.3"/>
+<text x="370.0" y="179.5" text-anchor="middle" fill="#6B6F78">registra</text>
+<text x="528.0" y="224" font-weight="700">N</text><text x="198.0" y="135" font-weight="700">1</text>
+<polyline points="910.0,351 910.0,560 190.0,560 190.0,466" fill="none" stroke="#3A3D45" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="550.0" y="552" text-anchor="middle" fill="#6B6F78">reservado para</text>
+<text x="918.0" y="367" font-weight="700">N</text><text x="198.0" y="482" font-weight="700">0..1</text>
+<rect x="40" y="40" width="300" height="101" rx="8" fill="#fff" stroke="#15171C" stroke-width="1.3"/>
+<path d="M40 48 Q40 40 48 40 H332 Q340 40 340 48 V70 H40 Z" fill="#15171C"/>
+<text x="52" y="60" fill="#fff" font-weight="700" font-size="14">perfis</text>
+<text x="52" y="87" fill="#E4572E" font-weight="700" font-size="11">PK</text><text x="78" y="87">id : uuid (auth.users)</text>
+<text x="78" y="108">nome : text</text>
+<text x="78" y="129">papel : vendedor | gerente</text>
+<rect x="40" y="260" width="300" height="206" rx="8" fill="#fff" stroke="#15171C" stroke-width="1.3"/>
+<path d="M40 268 Q40 260 48 260 H332 Q340 260 340 268 V290 H40 Z" fill="#15171C"/>
+<text x="52" y="280" fill="#fff" font-weight="700" font-size="14">clientes</text>
+<text x="52" y="307" fill="#E4572E" font-weight="700" font-size="11">PK</text><text x="78" y="307">id : uuid</text>
+<text x="78" y="328">nome : text</text>
+<text x="52" y="349" fill="#1F8A5B" font-weight="700" font-size="11">UQ</text><text x="78" y="349">cpf : char(11)</text>
+<text x="78" y="370">telefone : text</text>
+<text x="78" y="391">email : text</text>
+<text x="78" y="412">cidade : text</text>
+<text x="78" y="433">interesse : text</text>
+<text x="78" y="454">created_at : timestamptz</text>
+<rect x="760" y="40" width="300" height="311" rx="8" fill="#fff" stroke="#15171C" stroke-width="1.3"/>
+<path d="M760 48 Q760 40 768 40 H1052 Q1060 40 1060 48 V70 H760 Z" fill="#15171C"/>
+<text x="772" y="60" fill="#fff" font-weight="700" font-size="14">veiculos</text>
+<text x="772" y="87" fill="#E4572E" font-weight="700" font-size="11">PK</text><text x="798" y="87">id : uuid</text>
+<text x="798" y="108">condicao : novo | seminovo</text>
+<text x="798" y="129">marca / modelo / versao : text</text>
+<text x="798" y="150">ano_fab / ano_modelo : int</text>
+<text x="798" y="171">km : int</text>
+<text x="798" y="192">cor / combustivel / cambio</text>
+<text x="772" y="213" fill="#1F8A5B" font-weight="700" font-size="11">UQ</text><text x="798" y="213">placa : text</text>
+<text x="772" y="234" fill="#1F8A5B" font-weight="700" font-size="11">UQ</text><text x="798" y="234">chassi : char(17)</text>
+<text x="798" y="255">preco : numeric(12,2)</text>
+<text x="798" y="276">status : disponivel | reservado | vendido</text>
+<text x="772" y="297" fill="#1F4E9C" font-weight="700" font-size="11">FK</text><text x="798" y="297">reservado_para → clientes</text>
+<text x="798" y="318">reservado_ate : timestamptz</text>
+<text x="798" y="339">created_at : timestamptz</text>
+<rect x="400" y="230" width="300" height="353" rx="8" fill="#fff" stroke="#15171C" stroke-width="1.3"/>
+<path d="M400 238 Q400 230 408 230 H692 Q700 230 700 238 V260 H400 Z" fill="#15171C"/>
+<text x="412" y="250" fill="#fff" font-weight="700" font-size="14">vendas</text>
+<text x="412" y="277" fill="#E4572E" font-weight="700" font-size="11">PK</text><text x="438" y="277">id : uuid</text>
+<text x="412" y="298" fill="#1F4E9C" font-weight="700" font-size="11">FK</text><text x="438" y="298">veiculo_id → veiculos</text>
+<text x="412" y="319" fill="#1F4E9C" font-weight="700" font-size="11">FK</text><text x="438" y="319">cliente_id → clientes</text>
+<text x="412" y="340" fill="#1F4E9C" font-weight="700" font-size="11">FK</text><text x="438" y="340">vendedor_id → perfis</text>
+<text x="438" y="361">vendedor_nome : text</text>
+<text x="438" y="382">preco_tabela : numeric</text>
+<text x="438" y="403">valor_final : numeric</text>
+<text x="438" y="424">desconto_pct : numeric(5,2)</text>
+<text x="438" y="445">forma_pagamento : avista | financ. | consórcio</text>
+<text x="438" y="466">entrada : numeric</text>
+<text x="438" y="487">parcelas : int (12–60)</text>
+<text x="438" y="508">comissao : numeric</text>
+<text x="438" y="529">status : concluida | cancelada</text>
+<text x="438" y="550">created_at / cancelada_em</text>
+<text x="438" y="571">motivo_cancelamento : text</text>
+<g font-size="11.5"><text x="40" y="585" fill="#6B6F78">PK = chave primária · FK = chave estrangeira · UQ = valor único</text></g>
+</svg>

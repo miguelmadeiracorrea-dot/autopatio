@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 1040" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="13">
+<defs><marker id="aberta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#E4572E" stroke-width="1.6"/></marker><marker id="heranca" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#fff" stroke="#3A3D45" stroke-width="1.2"/></marker></defs>
+<rect x="250" y="20" width="690" height="1010" fill="#FAF8F4" stroke="#15171C" stroke-width="1.5" rx="6"/>
+<text x="595.0" y="42" text-anchor="middle" font-weight="700" font-size="14">AutoPátio — Sistema de Gestão de Concessionária</text>
+<line x1="127.0" y1="360.0" x2="280.0" y2="78.0" stroke="#3A3D45" stroke-width="1.2"/>
+<line x1="127.0" y1="360.0" x2="280.0" y2="158.0" stroke="#3A3D45" stroke-width="1.2"/>
+<line x1="127.0" y1="360.0" x2="280.0" y2="238.0" stroke="#3A3D45" stroke-width="1.2"/>
+<line x1="127.0" y1="360.0" x2="280.0" y2="318.0" stroke="#3A3D45" stroke-width="1.2"/>
+<line x1="127.0" y1="360.0" x2="280.0" y2="418.0" stroke="#3A3D45" stroke-width="1.2"/>
+<line x1="127.0" y1="360.0" x2="280.0" y2="498.0" stroke="#3A3D45" stroke-width="1.2"/>
+<line x1="127.0" y1="360.0" x2="280.0" y2="588.0" stroke="#3A3D45" stroke-width="1.2"/>
+<line x1="127.0" y1="360.0" x2="280.0" y2="698.0" stroke="#3A3D45" stroke-width="1.2"/>
+<line x1="127.0" y1="830.0" x2="280.0" y2="848.0" stroke="#3A3D45" stroke-width="1.2"/>
+<line x1="127.0" y1="830.0" x2="280.0" y2="948.0" stroke="#3A3D45" stroke-width="1.2"/>
+<line x1="127.0" y1="830.0" x2="280.0" y2="773.0" stroke="#3A3D45" stroke-width="1.2"/>
+<line x1="1023.0" y1="460.0" x2="900.0" y2="458.0" stroke="#3A3D45" stroke-width="1.2"/>
+<line x1="105" y1="794" x2="105" y2="422" stroke="#3A3D45" stroke-width="1.2" marker-end="url(#heranca)"/>
+<line x1="490.0" y1="318.0" x2="690.0" y2="318.0" stroke="#E4572E" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#aberta)"/>
+<rect x="556.0" y="308.0" width="68" height="17" rx="3" fill="#fff"/><text x="590.0" y="321.0" text-anchor="middle" font-size="11" fill="#C2441F">«include»</text>
+<line x1="490.0" y1="588.0" x2="690.0" y2="588.0" stroke="#E4572E" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#aberta)"/>
+<rect x="556.0" y="578.0" width="68" height="17" rx="3" fill="#fff"/><text x="590.0" y="591.0" text-anchor="middle" font-size="11" fill="#C2441F">«include»</text>
+<line x1="486.3" y1="690.6" x2="693.7" y2="675.4" stroke="#E4572E" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#aberta)"/>
+<rect x="556.0" y="673.0" width="68" height="17" rx="3" fill="#fff"/><text x="590.0" y="686.0" text-anchor="middle" font-size="11" fill="#C2441F">«include»</text>
+<line x1="482.1" y1="708.7" x2="697.9" y2="732.3" stroke="#E4572E" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#aberta)"/>
+<rect x="556.0" y="710.5" width="68" height="17" rx="3" fill="#fff"/><text x="590.0" y="723.5" text-anchor="middle" font-size="11" fill="#C2441F">«include»</text>
+<line x1="724.3" y1="797.3" x2="455.7" y2="718.7" stroke="#E4572E" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#aberta)"/>
+<rect x="556.0" y="748.0" width="68" height="17" rx="3" fill="#fff"/><text x="590.0" y="761.0" text-anchor="middle" font-size="11" fill="#C2441F">«extend»</text>
+<line x1="385.0" y1="745.0" x2="385.0" y2="726.0" stroke="#E4572E" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#aberta)"/>
+<rect x="351.0" y="725.5" width="68" height="17" rx="3" fill="#fff"/><text x="385.0" y="738.5" text-anchor="middle" font-size="11" fill="#C2441F">«extend»</text>
+<line x1="488.3" y1="953.0" x2="691.7" y2="963.0" stroke="#E4572E" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#aberta)"/>
+<rect x="556.0" y="948.0" width="68" height="17" rx="3" fill="#fff"/><text x="590.0" y="961.0" text-anchor="middle" font-size="11" fill="#C2441F">«include»</text>
+<line x1="696.4" y1="448.4" x2="483.6" y2="427.6" stroke="#E4572E" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#aberta)"/>
+<rect x="556.0" y="428.0" width="68" height="17" rx="3" fill="#fff"/><text x="590.0" y="441.0" text-anchor="middle" font-size="11" fill="#C2441F">«extend»</text>
+<ellipse cx="385.0" cy="78.0" rx="105.0" ry="28.0" fill="#FFFFFF" stroke="#15171C" stroke-width="1.3"/>
+<text x="385.0" y="82.5" text-anchor="middle">UC01 Fazer login</text>
+<ellipse cx="385.0" cy="158.0" rx="105.0" ry="28.0" fill="#FFFFFF" stroke="#15171C" stroke-width="1.3"/>
+<text x="385.0" y="162.5" text-anchor="middle">UC02 Consultar painel</text>
+<ellipse cx="385.0" cy="238.0" rx="105.0" ry="28.0" fill="#FFFFFF" stroke="#15171C" stroke-width="1.3"/>
+<text x="385.0" y="242.5" text-anchor="middle">UC03 Consultar estoque</text>
+<ellipse cx="385.0" cy="318.0" rx="105.0" ry="28.0" fill="#FFFFFF" stroke="#15171C" stroke-width="1.3"/>
+<text x="385.0" y="322.5" text-anchor="middle">UC04 Cadastrar / editar veículo</text>
+<ellipse cx="385.0" cy="418.0" rx="105.0" ry="28.0" fill="#FFFFFF" stroke="#15171C" stroke-width="1.3"/>
+<text x="385.0" y="422.5" text-anchor="middle">UC05 Reservar veículo</text>
+<ellipse cx="385.0" cy="498.0" rx="105.0" ry="28.0" fill="#FFFFFF" stroke="#15171C" stroke-width="1.3"/>
+<text x="385.0" y="502.5" text-anchor="middle">UC06 Liberar reserva</text>
+<ellipse cx="385.0" cy="588.0" rx="105.0" ry="28.0" fill="#FFFFFF" stroke="#15171C" stroke-width="1.3"/>
+<text x="385.0" y="592.5" text-anchor="middle">UC07 Cadastrar / editar cliente</text>
+<ellipse cx="385.0" cy="698.0" rx="105.0" ry="28.0" fill="#FFFFFF" stroke="#15171C" stroke-width="1.3"/>
+<text x="385.0" y="702.5" text-anchor="middle">UC08 Registrar venda</text>
+<ellipse cx="385.0" cy="848.0" rx="105.0" ry="28.0" fill="#FFFFFF" stroke="#15171C" stroke-width="1.3"/>
+<text x="385.0" y="852.5" text-anchor="middle">UC09 Excluir veículo / cliente</text>
+<ellipse cx="385.0" cy="948.0" rx="105.0" ry="28.0" fill="#FFFFFF" stroke="#15171C" stroke-width="1.3"/>
+<text x="385.0" y="952.5" text-anchor="middle">UC10 Cancelar venda</text>
+<ellipse cx="795.0" cy="318.0" rx="105.0" ry="28.0" fill="#F3F1EC" stroke="#15171C" stroke-width="1.3"/>
+<text x="795.0" y="322.5" text-anchor="middle">Validar chassi e placa únicos</text>
+<ellipse cx="795.0" cy="458.0" rx="105.0" ry="28.0" fill="#F3F1EC" stroke="#15171C" stroke-width="1.3"/>
+<text x="795.0" y="462.5" text-anchor="middle">UC11 Expirar reserva (48 h)</text>
+<ellipse cx="795.0" cy="588.0" rx="105.0" ry="28.0" fill="#F3F1EC" stroke="#15171C" stroke-width="1.3"/>
+<text x="795.0" y="592.5" text-anchor="middle">Validar CPF único</text>
+<ellipse cx="795.0" cy="668.0" rx="105.0" ry="28.0" fill="#F3F1EC" stroke="#15171C" stroke-width="1.3"/>
+<text x="795.0" y="672.5" text-anchor="middle">Calcular desconto e comissão</text>
+<ellipse cx="795.0" cy="743.0" rx="105.0" ry="28.0" fill="#F3F1EC" stroke="#15171C" stroke-width="1.3"/>
+<text x="795.0" y="747.5" text-anchor="middle">Baixar veículo do estoque</text>
+<ellipse cx="795.0" cy="818.0" rx="105.0" ry="28.0" fill="#F3F1EC" stroke="#15171C" stroke-width="1.3"/>
+<text x="795.0" y="822.5" text-anchor="middle">Informar entrada e parcelas</text>
+<ellipse cx="385.0" cy="773.0" rx="105.0" ry="28.0" fill="#FFFFFF" stroke="#15171C" stroke-width="1.3"/>
+<text x="385.0" y="777.5" text-anchor="middle">Aprovar desconto de 5% a 10%</text>
+<ellipse cx="795.0" cy="968.0" rx="105.0" ry="28.0" fill="#F3F1EC" stroke="#15171C" stroke-width="1.3"/>
+<text x="795.0" y="972.5" text-anchor="middle">Registrar motivo</text>
+<g stroke="#E4572E" stroke-width="2" fill="#FCE9E2"><circle cx="105" cy="339" r="9"/><line x1="105" y1="348" x2="105" y2="370"/><line x1="90" y1="356" x2="120" y2="356"/><line x1="105" y1="370" x2="93" y2="390"/><line x1="105" y1="370" x2="117" y2="390"/></g>
+<text x="105" y="408" text-anchor="middle" font-weight="700" font-size="14">Vendedor</text>
+<g stroke="#E4572E" stroke-width="2" fill="#FCE9E2"><circle cx="105" cy="809" r="9"/><line x1="105" y1="818" x2="105" y2="840"/><line x1="90" y1="826" x2="120" y2="826"/><line x1="105" y1="840" x2="93" y2="860"/><line x1="105" y1="840" x2="117" y2="860"/></g>
+<text x="105" y="878" text-anchor="middle" font-weight="700" font-size="14">Gerente</text>
+<g stroke="#E4572E" stroke-width="2" fill="#FCE9E2"><circle cx="1045" cy="439" r="9"/><line x1="1045" y1="448" x2="1045" y2="470"/><line x1="1030" y1="456" x2="1060" y2="456"/><line x1="1045" y1="470" x2="1033" y2="490"/><line x1="1045" y1="470" x2="1057" y2="490"/></g>
+<text x="1045" y="508" text-anchor="middle" font-weight="700" font-size="14">Tempo</text>
+<text x="1045" y="524" text-anchor="middle" font-weight="400" font-size="11.5">(rotina do sistema)</text>
+<g font-size="11.5"><rect x="960" y="40" width="215" height="64" fill="#FBF0D9" stroke="#A86E00" rx="4"/><text x="970" y="62">Todos os casos de uso exigem</text><text x="970" y="77">login (UC01). O Gerente herda</text><text x="970" y="92">os casos de uso do Vendedor.</text></g>
+</svg>

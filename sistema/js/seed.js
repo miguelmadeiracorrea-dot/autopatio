@@ -65,6 +65,18 @@ export function seed() {
     V('v17', 'novo', 'Volkswagen', 'Nivus', '1.0 TSI Highline', 2025, 2026, 5, 'Branco', 'Flex', 'Automático', null, '9BWCH6CH1TP567891', 152490, 25, { status: 'vendido' }),
   ];
 
+  // Fotos reais (Wikimedia Commons, ver img/carros/CREDITOS.txt); a cor acompanha a foto.
+  const FOTOS = {
+    'T-Cross': ['tcross', 'Azul'], Onix: ['onix', 'Branco'], Creta: ['creta', 'Cinza'], Corolla: ['corolla', 'Cinza'],
+    Strada: ['strada', 'Cinza'], Dolphin: ['dolphin', 'Branco'], Compass: ['compass', 'Prata'], Kwid: ['kwid', 'Branco'],
+    'HR-V': ['hrv', 'Branco'], Mobi: ['mobi', 'Branco'], HB20: ['hb20', 'Branco'], Polo: ['polo', 'Vermelho'],
+    Yaris: ['yaris', 'Branco'], Tracker: ['tracker', 'Preto'], Kicks: ['kicks', 'Vermelho'], Argo: ['argo', 'Prata'], Nivus: ['nivus', 'Cinza'],
+  };
+  for (const v of veiculos) {
+    const f = FOTOS[v.modelo];
+    if (f) Object.assign(v, { foto: `img/carros/${f[0]}.jpg`, cor: f[1] });
+  }
+
   const venda = (id, veiculo_id, cliente_id, vend, valor_final, forma, entrada, parcelas, dias) => {
     const v = veiculos.find((x) => x.id === veiculo_id);
     const u = USUARIOS_DEMO.find((x) => x.id === vend);

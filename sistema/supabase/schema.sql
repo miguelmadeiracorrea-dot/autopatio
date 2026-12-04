@@ -38,13 +38,17 @@ create table if not exists public.veiculos (
   placa          text unique check (placa ~ '^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$'),
   chassi         char(17) not null unique check (chassi ~ '^[A-HJ-NPR-Z0-9]{17}$'),
   preco          numeric(12, 2) not null check (preco > 0),
-  status         text not null default 'disponivel' check (status in ('disponivel', 'reservado', 'vendido')),
+  foto           text check (foto is null or (char_length(foto) <= 500 and foto ~* '^(https?://|img/)')),
+  status        text not null default 'disponivel' check (status in ('disponivel', 'reservado', 'vendido')),
   reservado_para uuid references public.clientes (id) on delete set null,
   reservado_ate  timestamptz,
   created_at     timestamptz not null default now(),
   check (ano_modelo between ano_fab and ano_fab + 1),
   check (condicao = 'novo' and km <= 100 or condicao = 'seminovo' and km > 0 and placa is not null)
 );
+-- bancos criados antes da coluna de foto
+alter table public.veiculos add column if not exists foto text
+  check (foto is null or (char_length(foto) <= 500 and foto ~* '^(https?://|img/)'));
 
 -- ---------- Vendas
 create table if not exists public.vendas (

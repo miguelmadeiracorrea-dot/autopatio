@@ -46,7 +46,8 @@ export const fmtPlaca = (p) => (/^[A-Z]{3}\d{4}$/.test(p) ? `${p.slice(0, 3)}-${
 
 const PLACA =/^[A-Z]{3}\d[A-Z0-9]\d{2}$/;      // ABC1234 ou ABC1D23 (Mercosul)
 const CHASSI = /^[A-HJ-NPR-Z0-9]{17}$/;          // VIN: 17 caracteres, sem I, O e Q
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const FOTO = /^(https?:\/\/|img\/)[^\s"'<>]+$/i;   // link externo ou foto do próprio site (img/…)
+const EMAIL =/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export const reservaExpirada = (v) =>
   v.status === 'reservado' && v.reservado_ate && new Date(v.reservado_ate) < new Date();
@@ -68,6 +69,7 @@ export function normalizarVeiculo(f) {
     placa: String(f.placa ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '') || null,
     chassi: String(f.chassi ?? '').toUpperCase().replace(/\s/g, ''),
     preco: num(f.preco),
+    foto: String(f.foto ?? '').trim() || null,
   };
 }
 
@@ -91,6 +93,7 @@ export function validarVeiculo(v, todos = []) {
   if (v.condicao === 'seminovo' && !v.placa) e.placa = 'Seminovo precisa de placa.';
   else if (v.placa && !PLACA.test(v.placa)) e.placa = 'Placa inválida (ABC1D23 ou ABC1234).';
   else if (v.placa && todos.some((o) => o.id !== v.id && o.placa === v.placa)) e.placa = 'Esta placa já está cadastrada.';
+  if (v.foto && (v.foto.length > 500 || !FOTO.test(v.foto))) e.foto = 'Use um link que comece com https://';
   return e;
 }
 

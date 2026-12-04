@@ -367,7 +367,7 @@ function cartaoVeiculo(v) {
   if (v.status !== 'vendido' && ehGerente()) acoes.push(`<button class="icon-btn perigo" data-acao="excluir-veiculo" data-id="${v.id}" title="Excluir" aria-label="Excluir ${esc(nomeVeiculo(v))}">${icon('trash')}</button>`);
   return `
   <article class="carro st-${v.status}">
-    <div class="carro-arte">${carArt(v.cor)}
+    <div class="carro-arte${v.foto ? ' com-foto' : ''}">${carArt(v.cor)}${v.foto ? `<img class="carro-foto" src="${esc(v.foto)}" alt="${esc(nomeVeiculo(v))}" loading="lazy" onerror="this.parentNode.classList.remove('com-foto');this.remove()">` : ''}
       <span class="selo st-${v.status}">${R.STATUS[v.status]}</span>
       <span class="selo cond">${v.condicao === 'novo' ? '0 km' : 'Seminovo'}</span>
     </div>
@@ -434,6 +434,7 @@ function formVeiculo(v = {}) {
       ${campo('Câmbio', 'cambio', v.cambio || 'Automático', { opcoes: ['Automático', 'Manual', 'CVT'].map((c) => [c, c]) })}
       ${campo('Placa', 'placa', v.placa || '', { dica: 'Obrigatória para seminovos', attrs: 'maxlength="8" data-mascara="upper" autocomplete="off"' })}
       ${campo('Chassi', 'chassi', v.chassi || '', { req: 1, dica: '17 caracteres', attrs: 'maxlength="17" data-mascara="upper" autocomplete="off"' })}
+      ${campo('Foto (link da imagem)', 'foto', v.foto || '', { inteiro: 1, dica: 'Opcional. Cole o endereço de uma foto (https://…). Sem foto, aparece a ilustração na cor do carro.', attrs: 'maxlength="500" placeholder="https://…" autocomplete="off" inputmode="url"' })}
     </div>
     <datalist id="marcas">${['BYD', 'Chevrolet', 'Fiat', 'Ford', 'Honda', 'Hyundai', 'Jeep', 'Nissan', 'Peugeot', 'Renault', 'Toyota', 'Volkswagen'].map((m) => `<option value="${m}">`).join('')}</datalist>`,
     aoEnviar: async (f) => {

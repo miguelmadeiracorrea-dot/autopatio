@@ -171,7 +171,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .carro-arte { position: relative; background: linear-gradient(180deg, #EEEBE4, #E2DED5); padding: 30px 20px 10px; }
 .carro-arte .car-svg { width: 100%; height: auto; display: block; }
 .carro.st-vendido .carro-arte { filter: grayscale(.85); opacity: .7; }
-.selo { position: absolute; top: 12px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; }
+.carro-arte.com-foto { padding: 0; aspect-ratio: 16 / 10; background: #E2DED5; }
+.carro-arte.com-foto .car-svg { display: none; }
+.carro-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.selo { position: absolute; z-index: 1; top: 12px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; }
 .selo.st-disponivel { left: 12px; background: var(--ok); color: #fff; }
 .selo.st-reservado { left: 12px; background: #E9A417; color: #2b1d00; }
 .selo.st-vendido { left: 12px; background: var(--tinta); color: #fff; }

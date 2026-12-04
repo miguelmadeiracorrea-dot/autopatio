@@ -4,7 +4,7 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 import { seed, USUARIOS_DEMO } from './seed.js';
 import * as R from './rules.js';
 
-const CAMPOS_VEICULO = ['condicao', 'marca', 'modelo', 'versao', 'ano_fab', 'ano_modelo', 'km', 'cor', 'combustivel', 'cambio', 'placa', 'chassi', 'preco'];
+const CAMPOS_VEICULO = ['condicao', 'marca', 'modelo', 'versao', 'ano_fab', 'ano_modelo', 'km', 'cor', 'combustivel', 'cambio', 'placa', 'chassi', 'preco', 'foto'];
 const CAMPOS_CLIENTE = ['nome', 'cpf', 'telefone', 'email', 'cidade', 'interesse'];
 const pick = (obj, campos) => Object.fromEntries(campos.map((c) => [c, obj[c] ?? null]));
 
@@ -16,7 +16,7 @@ function garantir(erros) {
    Modo demonstração (localStorage)
    ========================================================= */
 function localApi() {
-  const KEY = 'autopatio:dados:v1';
+  const KEY = 'autopatio:dados:v2';
   const SESSAO = 'autopatio:sessao';
   const carregar = () => {
     const raw = localStorage.getItem(KEY);
